@@ -1,0 +1,99 @@
+.testimonials-section {
+  background: linear-gradient(135deg, #f9fafb, #f1f5f9);
+  padding: 70px 0;
+}
+
+.testi-heading {
+  font-weight: 900;
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #111827;
+  text-shadow: 1px 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Grid layout */
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* Card */
+.testi-card {
+  border-radius: 18px;
+  padding: 22px;
+  position: relative;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  animation: fadeInUp 0.8s ease forwards;
+}
+.testi-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+/* Stars */
+.testi-stars {
+  color: #f59e0b;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+/* Text */
+.testi-text {
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* User info */
+.testi-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testi-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.testi-user h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+.testi-user p {
+  font-size: 13px;
+  color: #374151;
+}
+
+/* Scroll animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .testi-heading {
+    font-size: 22px;
+  }
+  .testi-card {
+    padding: 18px;
+  }
+  .testi-text {
+    font-size: 14px;
+  }
+}

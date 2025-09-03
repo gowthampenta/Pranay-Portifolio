@@ -1,0 +1,169 @@
+/* ---------- background & container ---------- */
+.skills-section {
+  padding: 28px 0 48px;
+  background: radial-gradient(
+    1000px 600px at 50% 40%,
+    #f7e0b6 0%,
+    #fdeaa8 45%,
+    #fff1c9 65%,
+    #fff8e9 82%,
+    #fffdf7 100%
+  );
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+.skills-stage {
+  width: 1262px;   /* desktop baseline */
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  height: 907px;
+}
+
+.skills-title {
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(20px, 2vw, 26px);
+  color: #0f172a;
+  margin: 8px 0 18px;
+}
+
+/* ---------- wheel positioning ---------- */
+.wheel {
+  position: absolute;
+  left: calc(50% - 314px);
+  top: 164px;
+  width: 628px;
+  height: 628px;
+}
+.wheel-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* arc curved text */
+.arc-text {
+  font: 700 clamp(12px, 2vw, 22px) "Inter", system-ui, Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  fill: #ffffff;
+  pointer-events: none;
+}
+.arc-text--yellow { filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08)); }
+.arc-text--red    { filter: drop-shadow(0 2px 3px rgba(0,0,0,0.12)); }
+.arc-text--blue   { filter: drop-shadow(0 2px 3px rgba(0,0,0,0.12)); }
+
+/* center label */
+.center-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 336px;
+  height: 336px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  pointer-events: none;
+}
+.center-line1,
+.center-line2 {
+  font-size: clamp(16px, 2vw, 24px);
+  line-height: 1;
+}
+
+/* ---------- pill styling (desktop absolute layout) ---------- */
+.pill {
+  position: absolute;
+  height: 72px;
+  padding: 16px 24px;
+  border-radius: 60px 60px 40px 60px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 14px/1.2 "Inter", system-ui, Arial, sans-serif;
+  color: #111827;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Left column */
+.pill-1 { left: 208px; top: 90px;  width: 260px; }
+.pill-2 { left: 60px; top: 200px; width: 320px; }
+.pill-3 { left: 3px;  top: 320px; width: 300px; }
+.pill-4 { left: 10px; top: 440px; width: 300px; }
+
+/* Right column */
+.pill-5 { right: 240px; top: 90px;  width: 260px; }
+.pill-6 { right: 60px; top: 200px; width: 260px; }
+.pill-7 { right: 3px;  top: 320px; width: 260px; }
+.pill-8 { right: 0px;  top: 440px; width: 300px; }
+
+/* Bottom pills */
+.pill-9  { left: 100px; top: 690px; width: 290px; height: 76px; border-radius: 30px; }
+.pill-10 { left: 880px; top: 690px; width: 310px; height: 76px; border-radius: 30px; }
+
+/* ---------- responsive breakpoints ---------- */
+
+/* Tablet scaling */
+@media (max-width: 1024px) {
+  .skills-stage {
+    transform-origin: top center;
+    transform: scale(calc(100vw / 1280));
+    height: auto;
+  }
+  body { overflow-x: hidden; }
+}
+
+/* Mobile: stack pills neatly below wheel */
+@media (max-width: 720px) {
+  .skills-stage {
+    width: 100%;
+    height: auto;
+    transform: none;
+    padding-bottom: 40px;
+  }
+
+  .wheel {
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    height: auto;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    margin: 0 auto 24px;
+  }
+
+  .pill {
+    position: relative;
+    display: block;
+    margin: 10px auto;
+    width: 90% !important;
+    max-width: 350px;
+    height: auto;
+    padding: 14px 18px;
+    border-radius: 30px;
+  }
+
+  .pill-1,
+  .pill-2,
+  .pill-3,
+  .pill-4,
+  .pill-5,
+  .pill-6,
+  .pill-7,
+  .pill-8,
+  .pill-9,
+  .pill-10 {
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+}

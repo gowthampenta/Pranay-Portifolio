@@ -1,0 +1,62 @@
+.journey-section {
+  background: #fff;
+  padding: 56px 0;
+}
+
+.journey-heading {
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #111827;
+  text-align: center;
+}
+
+.journey-list {
+  display: grid;
+  gap: 20px;
+}
+
+.journey-item {
+  position: relative;
+  border-radius: 16px;
+  padding: 20px 22px 20px 56px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.journey-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.journey-dot {
+  position: absolute;
+  left: 20px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #111827;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.06);
+}
+
+.journey-content h5 {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.journey-content p {
+  margin: 0 0 6px;
+  color: #374151;
+}
+
+.journey-year {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2937;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin-top: 6px;
+}

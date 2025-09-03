@@ -1,0 +1,95 @@
+.brands-section {
+  position: relative;
+  background: #fff7ed; /* soft background */
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.brands-heading {
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.6rem;
+  margin-bottom: 40px;
+  color: #111827;
+}
+
+/* Grid Layout */
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 28px;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Circle Container */
+.brand-box {
+  background: #fff;
+  border-radius: 50%;
+  height: 120px;
+  width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  cursor: pointer;
+  overflow: hidden; /* ensures logos fit inside circle */
+}
+
+.brand-box img {
+  width: 70%;   /* scale image to fit circle */
+  height: 70%;  /* keep it proportional */
+  object-fit: contain;
+}
+
+/* Hover */
+.brand-box:hover {
+  transform: scale(1.12);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+/* Background animation */
+.data-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at 20% 30%, rgba(255,200,150,0.25), transparent 60%),
+              radial-gradient(circle at 80% 70%, rgba(200,230,255,0.25), transparent 60%);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.data-bg::before,
+.data-bg::after {
+  content: "";
+  position: absolute;
+  width: 200%; height: 200%;
+  background-image: radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: moveDots 18s linear infinite;
+}
+
+.data-bg::after {
+  animation-duration: 28s;
+  opacity: 0.4;
+}
+
+@keyframes moveDots {
+  from { transform: translateY(0); }
+  to { transform: translateY(-40px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .brand-box {
+    height: 90px;
+    width: 90px;
+  }
+  .brand-box img {
+    width: 75%;
+    height: 75%;
+  }
+}
